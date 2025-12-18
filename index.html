@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HomeQuarters Eldoret — Verified Homes & Land</title>
+  <meta name="description" content="Find verified homes, rentals, and land in Eldoret. Connect with verified agents and property owners via WhatsApp." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="HomeQuarters Eldoret">
+        <span class="brand-mark">HQ</span>
+        <span class="brand-text">HomeQuarters Eldoret</span>
+      </a>
+      <nav class="nav">
+        <a href="listings.html">Listings</a>
+        <a href="agents.html">Agents</a>
+      </nav>
+      <a class="btn btn-whatsapp" href="https://wa.me/254700000000?text=Hi%20HomeQuarters%20Eldoret%2C%20I%27m%20looking%20for%20a%20verified%20property." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="pill">Trusted. Local. Verified.</p>
+          <h1>Find Verified Homes &amp; Land in Eldoret</h1>
+          <p class="lead">One platform for property dealers, estate owners, managing agents, and clients. Browse listings, confirm verified agents, and contact fast via WhatsApp.</p>
+
+          <form class="search-card" action="listings.html" method="get">
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">Location</span>
+                <select name="location" class="input">
+                  <option value="">Any</option>
+                  <option>Langas</option>
+                  <option>Elgon View</option>
+                  <option>Annex</option>
+                  <option>Pioneer</option>
+                  <option>Kapsoya</option>
+                  <option>Huruma</option>
+                  <option>Kimumu</option>
+                  <option>Chepkoilel</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Category</span>
+                <select name="category" class="input">
+                  <option value="">Any</option>
+                  <option value="rent">Rent</option>
+                  <option value="buy">Buy</option>
+                  <option value="land">Land</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Max Price (KES)</span>
+                <input name="maxPrice" class="input" type="number" inputmode="numeric" placeholder="e.g. 30000" />
+              </label>
+
+              <button class="btn btn-primary" type="submit">Search</button>
+            </div>
+            <p class="hint">Tip: Listings are optimized for low data usage (compressed photos + lazy loading).</p>
+          </form>
+
+          <div class="trust-row">
+            <div class="trust-item">
+              <div class="trust-title">Verified Agents</div>
+              <div class="trust-sub">ID / license checks</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-title">Local Areas</div>
+              <div class="trust-sub">Langas, Kapsoya, Annex…</div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-title">Fast Contact</div>
+              <div class="trust-sub">WhatsApp & call buttons</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media" aria-hidden="true">
+          <div class="media-card">
+            <div class="media-top">
+              <span class="badge verified">Verified Agent</span>
+              <span class="badge">Low-data photos</span>
+            </div>
+            <div class="media-image">
+              <img src="assets/placeholder.svg" alt="" loading="lazy" width="800" height="520" />
+            </div>
+            <div class="media-bottom">
+              <div>
+                <div class="media-title">2BR Apartment — Kapsoya</div>
+                <div class="media-sub">From KES 28,000 / month</div>
+              </div>
+              <a class="btn btn-small btn-whatsapp" href="listings.html">View</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container section-head">
+        <h2>Featured Properties</h2>
+        <a class="link" href="listings.html">Browse all</a>
+      </div>
+      <div class="container">
+        <div id="featuredGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container section-head">
+        <h2>Verified Agents</h2>
+        <a class="link" href="agents.html">See all agents</a>
+      </div>
+      <div class="container">
+        <div id="verifiedAgents" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cta">
+        <div>
+          <h2>Are you an agent, dealer, or estate owner?</h2>
+          <p class="lead">Get listed and grow trust with a <strong>Verified Agent</strong> badge. Business model: monthly subscription for verified listing.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/254700000000?text=Hi%20HomeQuarters%20Eldoret%2C%20I%20want%20to%20join%20as%20a%20Verified%20Agent." target="_blank" rel="noopener">Apply via WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">HomeQuarters Eldoret</div>
+        <div class="footer-sub">A trusted digital hub for verified property in Eldoret.</div>
+      </div>
+      <div class="footer-links">
+        <a href="listings.html">Listings</a>
+        <a href="agents.html">Agents</a>
+        <a href="https://wa.me/254700000000" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="ui.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Listings — HomeQuarters Eldoret</title>
+  <meta name="description" content="Browse verified rentals, homes for sale, and land in Eldoret." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="HomeQuarters Eldoret">
+        <span class="brand-mark">HQ</span>
+        <span class="brand-text">HomeQuarters Eldoret</span>
+      </a>
+      <nav class="nav">
+        <a class="active" href="listings.html">Listings</a>
+        <a href="agents.html">Agents</a>
+      </nav>
+      <a class="btn btn-whatsapp" href="https://wa.me/254700000000?text=Hi%20HomeQuarters%20Eldoret%2C%20I%27m%20searching%20for%20a%20property." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1>Property Listings</h1>
+          <p class="lead">Filter by location, category, and price. Tap WhatsApp to contact an agent fast.</p>
+        </div>
+      </div>
+
+      <div class="layout">
+        <aside class="panel">
+          <form id="filters" class="filters">
+            <label class="field">
+              <span class="field-label">Search</span>
+              <input class="input" type="search" name="q" placeholder="e.g. 2 bedroom, shop, plot" />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Location</span>
+              <select name="location" class="input">
+                <option value="">Any</option>
+                <option>Langas</option>
+                <option>Elgon View</option>
+                <option>Annex</option>
+                <option>Pioneer</option>
+                <option>Kapsoya</option>
+                <option>Huruma</option>
+                <option>Kimumu</option>
+                <option>Chepkoilel</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Category</span>
+              <select name="category" class="input">
+                <option value="">Any</option>
+                <option value="rent">Rental houses</option>
+                <option value="commercial">Commercial spaces</option>
+                <option value="land">Land & plots</option>
+                <option value="estate">Estates</option>
+                <option value="shortstay">Short-term stays</option>
+                <option value="buy">For sale</option>
+              </select>
+            </label>
+
+            <div class="form-grid-2">
+              <label class="field">
+                <span class="field-label">Min Price (KES)</span>
+                <input class="input" type="number" name="minPrice" inputmode="numeric" placeholder="0" />
+              </label>
+              <label class="field">
+                <span class="field-label">Max Price (KES)</span>
+                <input class="input" type="number" name="maxPrice" inputmode="numeric" placeholder="50000" />
+              </label>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" name="verifiedOnly" value="1" />
+              <span>Verified agent only</span>
+            </label>
+
+            <button class="btn btn-primary" type="submit">Apply Filters</button>
+            <button class="btn" type="button" id="resetBtn">Reset</button>
+          </form>
+
+          <div class="panel-note">
+            <div class="panel-note-title">Need help?</div>
+            <a class="btn btn-whatsapp btn-block" href="https://wa.me/254700000000?text=Hi%20HomeQuarters%20Eldoret%2C%20please%20help%20me%20find%20a%20verified%20house%20in%20Eldoret." target="_blank" rel="noopener">Chat on WhatsApp</a>
+          </div>
+        </aside>
+
+        <section>
+          <div class="results-bar">
+            <div id="resultsCount" class="results-count"></div>
+            <div class="chips" id="categoryChips"></div>
+          </div>
+          <div id="listingsGrid" class="grid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">HomeQuarters Eldoret</div>
+        <div class="footer-sub">Verified property listings optimized for mobile + low data.</div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="agents.html">Agents</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="ui.js"></script>
+  <script src="listings.js"></script>
+</body>
+</html>

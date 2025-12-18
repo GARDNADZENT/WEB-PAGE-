@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Controlled Hedge & GG Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: Arial, sans-serif; background:#0f172a; color:#e5e7eb; padding:20px; }
+    .card { background:#111827; padding:20px; border-radius:12px; max-width:900px; margin:auto; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+    h1 { color:#38bdf8; }
+    h2 { margin-top:25px; color:#22c55e; }
+    label { display:block; margin-top:12px; }
+    input { width:100%; padding:10px; margin-top:5px; border-radius:8px; border:none; }
+    button { margin-top:20px; width:100%; padding:14px; font-size:16px; border:none; border-radius:10px; background:#22c55e; color:#022c22; cursor:pointer; }
+    button:hover { background:#16a34a; }
+    .result { margin-top:20px; padding:15px; background:#020617; border-radius:10px; }
+    .good { background:#1f7a1f; color:#e5e7eb; }
+    .bad { background:#7a1f1f; color:#e5e7eb; }
+    table { width:100%; margin-top:15px; border-collapse:collapse; }
+    th, td { padding:8px; border-bottom:1px solid #1f2933; text-align:center; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>🔐 Controlled Hedge & GG Calculator</h1>
+
+  <h2>1️⃣ Pre-Match (Betika)</h2>
+  <label>Under Odds</label>
+  <input id="underOdds" type="number" step="0.01" value="1.63" />
+
+  <label>Under Stake (KES)</label>
+  <input id="underStake" type="number" value="1000" />
+
+  <h2>2️⃣ Live GG Odds (1xBet)</h2>
+  <label>GG YES Odds</label>
+  <input id="ggYes" type="number" step="0.01" value="3.00" />
+
+  <label>GG NO Odds</label>
+  <input id="ggNo" type="number" step="0.01" value="2.50" />
+
+  <h2>3️⃣ Match State</h2>
+  <label>Stake Tax (%)</label>
+  <input id="stakeTax" type="number" step="0.1" value="0" />
+
+  <label>Winning Tax (%)</label>
+  <input id="winTax" type="number" step="0.1" value="0" />
+
+  <label>First Goal Minute</label>
+  <input id="goalMinute" type="number" value="25" />
+
+  <label>Who Scored First?</label>
+  <input id="scorer" placeholder="favorite / underdog" value="favorite" />
+
+  <button id="calcBtn">Calculate Hedge</button>
+
+  <div class="result" id="output"></div>
+
+  <h2>📈 Scoreline Profit / Loss Simulation</h2>
+  <table id="scoreTable">
+    <thead>
+      <tr><th>Score</th><th>Outcome</th><th>Net P/L (KES)</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script>
+function byId(id){ return document.getElementById(id); }
+
+function calculate() {
+  const outputEl = byId('output');
+  const tableBody = document.querySelector('#scoreTable tbody');
+  const stakeTax = parseFloat(byId('stakeTax').value) || 0;
+  const winTax = parseFloat(byId('winTax').value) || 0;
+  const underOdds = parseFloat(byId('underOdds').value);
+  const underStake = parseFloat(byId('underStake').value);
+  const ggYes = parseFloat(byId('ggYes').value);
+  const ggNo = parseFloat(byId('ggNo').value);
+  const goalMinute = parseInt(byId('goalMinute').value, 10);
+  const scorer = (byId('scorer').value || '').toLowerCase();
+
+  // Input validation
+  if (!underOdds || underOdds <= 0 || !underStake || underStake <= 0) {
+    outputEl.innerHTML = '<p class="bad">Please enter valid Under odds and stake.</p>';
+    return;
+  }
+
+  const underReturn = underStake * underOdds;
+  let choice = 'NO HEDGE';
+  let hedgeOdds = 0;
+
+  if (goalMinute < 35) {
+    if (scorer === 'favorite' && ggYes >= 2.2) { choice = 'GG YES'; hedgeOdds = ggYes; }
+    else if (scorer === 'underdog' && ggNo >= 2.2) { choice = 'GG NO'; hedgeOdds = ggNo; }
+  } else if (goalMinute < 65) {
+    if (ggYes > ggNo) { choice = 'GG YES'; hedgeOdds = ggYes; }
+    else { choice = 'GG NO'; hedgeOdds = ggNo; }
+  }
+
+  let html = '<h2>📊 Decision</h2>';
+  if (choice === 'NO HEDGE' || !hedgeOdds) {
+    html += '<p class="good">✅ No hedge recommended. Under is strong.</p>';
+  } else {
+    const hedgeStake = underReturn / hedgeOdds;
+    const totalStake = hedgeStake + underStake;
+    html += `<p>Recommended Hedge: <b class="good">${choice}</b></p>`;
+    html += `<p>Hedge Odds: ${hedgeOdds}</p>`;
+    html += `<p>Hedge Stake: <b>${hedgeStake.toFixed(2)} KES</b></p>`;
+    html += `<p>Total Exposure: ${totalStake.toFixed(2)} KES</p>`;
+  }
+
+  html += '<h2>⚠️ Exit Rules</h2>';
+  html += '<ul><li>Cash-out after 2 early goals</li><li>Exit before 4th goal</li><li>Do not hedge after 75\'</li></ul>';
+  outputEl.innerHTML = html;
+
+  // --- Dynamic Scoreline Simulation ---
+  tableBody.innerHTML = '';
+  const maxGoals = 4;
+  for (let i = 0; i <= maxGoals; i++) {
+    for (let j = 0; j <= maxGoals; j++) {
+      const score = `${i}-${j}`;
+      const underWin = i+j < 3; // example: under 3 goals
+      const ggYesWin = choice === 'GG YES' && (i > 0 && j > 0);
+      const ggNoWin = choice === 'GG NO' && (i === 0 || j === 0);
+
+      const hedgeStake = hedgeOdds ? underReturn / hedgeOdds : 0;
+      const underReturnNet = underWin ? underReturn * (1 - winTax/100) : 0;
+      let ggReturnNet = 0;
+      if (choice === 'GG YES' && ggYesWin) ggReturnNet = hedgeStake * hedgeOdds * (1 - winTax/100);
+      if (choice === 'GG NO' && ggNoWin) ggReturnNet = hedgeStake * hedgeOdds * (1 - winTax/100);
+
+      let totalStaked = underStake * (1 + stakeTax/100);
+      if (choice !== 'NO HEDGE') totalStaked += hedgeStake * (1 + stakeTax/100);
+
+      const net = underReturnNet + ggReturnNet - totalStaked;
+      const row = document.createElement('tr');
+      row.className = net>=0?'good':'bad';
+      row.innerHTML = `<td>${score}</td><td>${net>=0?'WIN':'LOSS'}</td><td>${net.toFixed(2)}</td>`;
+      tableBody.appendChild(row);
+    }
+  }
+}
+
+// Wire button
+byId('calcBtn').addEventListener('click', calculate);
+
+// Auto-recalculate on input change
+['underOdds','underStake','ggYes','ggNo','stakeTax','winTax','goalMinute','scorer'].forEach(id => {
+  byId(id).addEventListener('input', calculate);
+});
+
+// Initial calculation
+calculate();
+</script>
+</body>
+</html>
